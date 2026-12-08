@@ -11,3 +11,26 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model PlantSpecies {
+  id                      String         @id @default(uuid()) @db.Uuid
+  name                    String
+  description             String?
+  wateringIntervalDays    Int?
+  fertilizingIntervalDays Int?
+  light                   Light
+  careDifficulty          CareDifficulty
+  toxicity                Boolean?
+}
+
+enum Light {
+  LOW
+  MEDIUM
+  BRIGHT
+}
+
+enum CareDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
